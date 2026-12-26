@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { getAccountProfile } from "@/lib/accountProfile";
 import type { PageResult, UserItem, UserCreatePayload, UserUpdatePayload } from "@/services/userService";
 import { createUser, deleteUser, getUsersPage, updateUser } from "@/services/userService";
 import { getErrorMessage } from "@/utils/error";
@@ -196,20 +197,21 @@ export function UserListPage() {
               <TableBody>
                 {users.map((user) => {
                   const isProtected = isProtectedAdmin(user);
+                  const { displayName, avatarUrl } = getAccountProfile(user, "-");
                   const roleLabel = user.role === "admin" ? "管理员" : "成员";
                   return (
                     <TableRow key={user.id}>
                       <TableCell>
                         <div className="flex items-center gap-3">
                           <Avatar
-                            name={user.username || "用户"}
-                            src={user.avatar?.trim() || undefined}
+                            name={displayName}
+                            src={avatarUrl}
                             className="h-9 w-9 border-slate-200 bg-indigo-50 text-xs font-semibold text-indigo-600"
                           />
                           <div>
-                            <div className="font-medium text-slate-900">{user.username || "-"}</div>
+                            <div className="font-medium text-slate-900">{displayName}</div>
                             {isProtected ? (
-                              <div className="text-xs text-slate-400">默认管理员</div>
+                              <div className="text-xs text-slate-400">默认管理员 · {user.username}</div>
                             ) : null}
                           </div>
                         </div>

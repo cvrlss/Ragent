@@ -30,6 +30,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
+import { getChatProfile } from "@/lib/accountProfile";
 import { useAuthStore } from "@/stores/authStore";
 import { useAgentChatStore } from "@/stores/agentChatStore";
 import type { AgentSession } from "@/types/agent";
@@ -165,9 +166,7 @@ export function AgentSidebar() {
       .catch(() => null);
   };
 
-  const username = user?.username || user?.userId || "用户";
-  const displayName = /^\d+$/.test(username) ? "用户" : username;
-  const avatarUrl = user?.avatar?.trim();
+  const { displayName, avatarUrl } = getChatProfile(user);
   const showAvatar = Boolean(avatarUrl) && !avatarFailed;
   const keyword = query.trim().toLowerCase();
   const shown = keyword

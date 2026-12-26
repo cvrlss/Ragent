@@ -32,6 +32,7 @@ import {
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 import { Loading } from "@/components/common/Loading";
+import { getChatProfile } from "@/lib/accountProfile";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/authStore";
 import { useChatStore } from "@/stores/chatStore";
@@ -121,9 +122,9 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     setAvatarFailed(false);
   }, [user?.avatar, user?.userId]);
 
-  const avatarUrl = user?.avatar?.trim();
+  const { displayName, avatarUrl } = getChatProfile(user);
   const showAvatar = Boolean(avatarUrl) && !avatarFailed;
-  const avatarFallback = (user?.username || user?.userId || "用户").slice(0, 1).toUpperCase();
+  const avatarFallback = displayName.slice(0, 1).toUpperCase();
   const sessionTitleFont =
     "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Arial, sans-serif";
 
@@ -393,7 +394,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                   {showAvatar ? (
                     <img
                       src={avatarUrl}
-                      alt={user?.username || user?.userId || "用户"}
+                      alt={displayName}
                       className="h-full w-full object-cover"
                       onError={() => setAvatarFailed(true)}
                     />
@@ -402,10 +403,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                   )}
                 </div>
                 <span className="flex-1 truncate text-sm font-medium text-[#1A1A1A]">
-                  {(() => {
-                    const fallback = user?.username || user?.userId || "用户";
-                    return /^\d+$/.test(fallback) ? "用户" : fallback;
-                  })()}
+                  {displayName}
                 </span>
                 <MoreHorizontal className="h-4 w-4 text-[#999999]" />
               </button>

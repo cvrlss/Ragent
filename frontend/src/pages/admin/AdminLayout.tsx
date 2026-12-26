@@ -40,6 +40,7 @@ import {
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useGitHubStars } from "@/hooks/useGitHubStars";
+import { getAccountProfile } from "@/lib/accountProfile";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { changePassword } from "@/services/userService";
@@ -333,8 +334,7 @@ export function AdminLayout() {
     return items;
   }, [location.pathname, location.search]);
 
-  const avatarUrl = user?.avatar?.trim();
-  const showAvatar = Boolean(avatarUrl);
+  const { displayName, avatarUrl } = getAccountProfile(user, "管理员");
   const roleLabel = user?.role === "admin" ? "管理员" : "成员";
   const starLabel = useMemo(() => {
     if (starCount === null) return "--";
@@ -731,17 +731,17 @@ export function AdminLayout() {
                     aria-label="用户菜单"
                   >
                     <Avatar
-                      name={user?.username || "管理员"}
-                      src={showAvatar ? avatarUrl : undefined}
+                      name={displayName}
+                      src={avatarUrl}
                       className="h-8 w-8 border-slate-200 bg-indigo-50 text-xs font-semibold text-indigo-600"
                     />
-                    <span className="hidden sm:inline">{user?.username || "管理员"}</span>
+                    <span className="hidden sm:inline">{displayName}</span>
                     <ChevronDown className="h-4 w-4 text-slate-400" />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" sideOffset={8} className="w-44">
                   <div className="px-3 py-2 text-xs text-slate-500">
-                    {user?.username || "管理员"} · {roleLabel}
+                    {displayName} · {roleLabel}
                   </div>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={() => setPasswordOpen(true)}>
