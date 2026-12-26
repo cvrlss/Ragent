@@ -2,7 +2,7 @@ import * as React from "react";
 import { Github, Menu } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { useGitHubStars } from "@/hooks/useGitHubStars";
+import { GITHUB_REPOSITORY_URL, useGitHubStars } from "@/hooks/useGitHubStars";
 import { useChatStore } from "@/stores/chatStore";
 
 interface HeaderProps {
@@ -44,7 +44,7 @@ export function Header({ onToggleSidebar }: HeaderProps) {
         </div>
         <div className="flex items-center gap-2">
           <a
-            href="https://github.com/nageoffer/ragent"
+            href={GITHUB_REPOSITORY_URL}
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-2 rounded-xl border border-gray-200 px-3 py-1.5 text-sm text-gray-600 transition hover:bg-gray-100 hover:text-gray-900"

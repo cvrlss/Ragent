@@ -39,7 +39,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { useGitHubStars } from "@/hooks/useGitHubStars";
+import { GITHUB_REPOSITORY_URL, useGitHubStars } from "@/hooks/useGitHubStars";
 import { getAccountProfile } from "@/lib/accountProfile";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -711,7 +711,7 @@ export function AdminLayout() {
                 返回聊天
               </Button>
               <a
-                href="https://github.com/nageoffer/ragent"
+                href={GITHUB_REPOSITORY_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"

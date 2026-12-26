@@ -3,7 +3,7 @@ import { Github } from "lucide-react";
 
 import { AgentRawLog } from "@/components/agent/AgentRawLog";
 import { AgentSidebar } from "@/components/agent/AgentSidebar";
-import { useGitHubStars } from "@/hooks/useGitHubStars";
+import { GITHUB_REPOSITORY_URL, useGitHubStars } from "@/hooks/useGitHubStars";
 import { getAgentMeta } from "@/services/agentService";
 import type { AgentEngineMeta } from "@/types/agent";
 
@@ -74,7 +74,7 @@ function AgentHeader({ meta, rawOpen, onToggleRaw }: AgentHeaderProps) {
 
       <div className="agent-header-right">
         <a
-          href="https://github.com/nageoffer/ragent"
+          href={GITHUB_REPOSITORY_URL}
           target="_blank"
           rel="noreferrer"
           className="agent-head-btn"

@@ -1,8 +1,9 @@
 import * as React from "react";
 
-const REPOSITORY_API_URL = "https://api.github.com/repos/nageoffer/ragent";
-const STAR_CACHE_KEY = "ragent.github-stars";
-const LEGACY_STAR_CACHE_KEY = "ragent.agent.github-stars";
+const REPOSITORY = "cvrlss/Ragent";
+export const GITHUB_REPOSITORY_URL = `https://github.com/${REPOSITORY}`;
+const REPOSITORY_API_URL = `https://api.github.com/repos/${REPOSITORY}`;
+const STAR_CACHE_KEY = `ragent.github-stars:${REPOSITORY}`;
 const STAR_CACHE_TTL = 3 * 60 * 60 * 1000;
 const STAR_RETRY_DELAY = 5 * 60 * 1000;
 
@@ -25,10 +26,7 @@ function parseStarCache(raw: string | null): StarCache | null {
 
 function readStarCache(): StarCache | null {
   try {
-    return (
-      parseStarCache(window.localStorage.getItem(STAR_CACHE_KEY)) ??
-      parseStarCache(window.localStorage.getItem(LEGACY_STAR_CACHE_KEY))
-    );
+    return parseStarCache(window.localStorage.getItem(STAR_CACHE_KEY));
   } catch {
     return null;
   }
@@ -115,7 +113,7 @@ export function useGitHubStars() {
       }
     };
     const handleStorage = (event: StorageEvent) => {
-      if (event.key === STAR_CACHE_KEY || event.key === LEGACY_STAR_CACHE_KEY) {
+      if (event.key === STAR_CACHE_KEY) {
         void refreshIfNeeded();
       }
     };
